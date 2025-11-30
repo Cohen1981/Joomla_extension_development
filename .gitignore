@@ -1,0 +1,3 @@
+/resources/config/.dev_env_build
+/data
+composer.lock
