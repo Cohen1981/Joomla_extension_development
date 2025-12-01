@@ -1,41 +1,39 @@
-# Survivants d'Acres Event Extension for Joomla!
+# Development Environment for Joomla Extensions
 
-A extension for Managing Event participation as a group.
+Based on the official *Joomla, Mysql* and *Composer* Docker images.
+The *Joomla* image has been extended with *xdebug*.
 
-As of now, the extension is not published on the Joomla Extension Directory.
+## Intended use
 
-# How to use:
+For local development of Joomla Extensions without installing Joomla and a bunch of development tools on your local machine (Although you still need Docker and Git installed).
 
-Prerequisites:
-- GIT
-- An IDE of your choice (I use PHPStorm)
-- Docker installed on your machine
+You can use this environment to develop your extensions on your local machine and test them in a Joomla installation running in a Docker container.
 
-On Windows, you can use WSL2 to run the development environment.
+## Features
 
-1) Clone this repository
-2) check the .env file and edit as seen fit
-3) Run "sudo ./build_dev_env.sh", which will install the dependencies call make start.
-4) Go to your local Joomla installation and install the extension via discover.
-5) Enjoy!
+* Multi components, modules and site templates support.
+* xdebug support
+* Composer support
+* Easy to use Makefile
+* Persisting data for joomla and mysql
+* Your Extensions are mounted into the container and symlinked into the joomla installation
 
-If you want to stop the development environment, run make stop".
+## Prerequisites
 
-# Make commands:
+* Docker
+* Git
+* when on Windows: WSL2
 
-- start: Starts the development environment and shows the url to access the site.
-- up: Starts the development environment without showing the url.
-- stop: Stops the development environment.
-- down: Stops the development environment.
-- log: Shows the logs of the running docker containers.
-- config: Shows the docker compose configuration.
-- reset: Stops the development environment and removes all data (/src excluded).
-- build: Builds the extension and places it in the target folder.
+## Usage
 
-# Tips and tricks:
-
-- phpstorm configuration:
-    - PHP -> server: Path mapping for use with xdebug:
-        - "joomla_data" -> "/var/www/html"
-        - "src/Sda/Component/Sdajem/Administrator" -> "var/www/src/Sda/Component/Sdajem/Administrator"
-        - "src/Sda/Component/Sdajem/Site" -> "var/www/src/Sda/Component/Sdajem/Site"
+* Clone this repository
+* Configure your environment variables in the `.env` file
+  * The first block is for Docker and the defaults should be fine for most cases.
+  * The second block is for your extensions. See the comments in the `.env` file for more information.
+* Run `make build` in the root directory of this repository
+  * this will install additional tools like npm and zip, build the Docker images and start the containers
+  * this will also symlink your extensions into the joomla installation
+  * if you want to add more extensions, just add them to the corresponding variable in the `.env` file and run `make build` again
+* After this initial build, you can run `make start` to start the containers and `make stop` to stop them again
+* to reset the environment, run `make reset`. This will delete the joomla and mysql data folders and stop and remove the containers as well as remove the Docker volumes.
+* to package your extensions, run `make package`. This will create a zip file for each extension.

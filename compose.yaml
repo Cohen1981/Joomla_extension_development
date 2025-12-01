@@ -64,9 +64,7 @@ services:
     container_name: ${CONTAINER_PREFIX:-joomla}-composer
     command: [ "composer", "update" ]
     volumes:
-      - .:/app
-    networks:
-      - joomla_dev_network
+      - ./resources:/app
 
 networks:
   joomla_dev_network:

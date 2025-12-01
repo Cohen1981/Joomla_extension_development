@@ -1,6 +1,6 @@
 # Update the package lists.
 apt update
-apt install make
+#apt install make
 apt install docker.io
 apt install zip
 apt install npm
