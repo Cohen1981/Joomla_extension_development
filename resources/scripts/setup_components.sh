@@ -45,9 +45,9 @@ if [ "${components}" != "__UNDEFINED__" ]; then
 
     if [ ! -L "${linkTest}" ] && [ ! -e "${linkTest}" ] ;
       then
-        ln -s "${PWD}"/src/"${namespaceRoot}"/Component/"$(upper_first "$component")"/Administrator "${PWD}"/"${JOOMLA_FOLDER}"/administrator/components/com_"${component}";
-        ln -s "${PWD}"/src/"${namespaceRoot}"/Component/"$(upper_first "$component")"/Site "${PWD}"/"${JOOMLA_FOLDER}"/components/com_"${component}";
-        ln -s "${PWD}"/src/media/com_"${component}" "${PWD}"/"${JOOMLA_FOLDER}"/media/com_"${component}";
+        ln -sr "${PWD}"/src/"${namespaceRoot}"/Component/"$(upper_first "$component")"/Administrator "${PWD}"/"${JOOMLA_FOLDER}"/administrator/components/com_"${component}";
+        ln -sr "${PWD}"/src/"${namespaceRoot}"/Component/"$(upper_first "$component")"/Site "${PWD}"/"${JOOMLA_FOLDER}"/components/com_"${component}";
+        ln -sr "${PWD}"/src/media/com_"${component}" "${PWD}"/"${JOOMLA_FOLDER}"/media/com_"${component}";
     fi
   done
 fi
@@ -61,7 +61,7 @@ if [ "${modules}" != "__UNDEFINED__" ]; then
     linkTest="${PWD}"/"${JOOMLA_FOLDER}"/modules/mod_"${module}"
 
     if [ ! -L "${linkTest}" ] && [ ! -e "${linkTest}" ] ; then
-        ln -s "${PWD}"/src/"${namespaceRoot}"/Module/"$(upper_first "$module")" "${PWD}"/"${JOOMLA_FOLDER}"/modules/mod_"${module}";
+        ln -sr "${PWD}"/src/"${namespaceRoot}"/Module/"$(upper_first "$module")" "${PWD}"/"${JOOMLA_FOLDER}"/modules/mod_"${module}";
     fi
 
   done
@@ -77,8 +77,8 @@ if [ "${templates}" != "__UNDEFINED__" ]; then
 
      if ! [ -L "${PWD}"/"${JOOMLA_FOLDER}"/templates/"${template}" ] ;
           then
-            ln -s "${PWD}"/src/templates/"${template}" "${PWD}"/"${JOOMLA_FOLDER}"/templates/"${template}";
-            ln -s "${PWD}"/src/media/templates/site/"${template}" "${PWD}"/"${JOOMLA_FOLDER}"/media/templates/site/"${template}";
+            ln -sr "${PWD}"/src/templates/"${template}" "${PWD}"/"${JOOMLA_FOLDER}"/templates/"${template}";
+            ln -sr "${PWD}"/src/media/templates/site/"${template}" "${PWD}"/"${JOOMLA_FOLDER}"/media/templates/site/"${template}";
       fi
 
   done
@@ -94,8 +94,8 @@ if [ "${templates}" != "__UNDEFINED__" ]; then
 
      if ! [ -L "${PWD}"/"${JOOMLA_FOLDER}"/templates/"${template}" ] ;
           then
-            ln -s "${PWD}"/src/templates/"${template}" "${PWD}"/"${JOOMLA_FOLDER}"/templates/"${template}";
-            ln -s "${PWD}"/src/media/templates/administrator/"${template}" "${PWD}"/"${JOOMLA_FOLDER}"/media/templates/administrator/"${template}";
+            ln -sr "${PWD}"/src/templates/"${template}" "${PWD}"/"${JOOMLA_FOLDER}"/templates/"${template}";
+            ln -sr "${PWD}"/src/media/templates/administrator/"${template}" "${PWD}"/"${JOOMLA_FOLDER}"/media/templates/administrator/"${template}";
       fi
 
   done

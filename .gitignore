@@ -2,5 +2,6 @@
 /resources/vendor
 /resources/packages
 /resources/composer.lock
-/data
+/joomla_data
+/db_data
 composer.lock
